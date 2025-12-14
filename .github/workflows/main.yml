@@ -1,0 +1,21 @@
+name: Daily Organizer
+on:
+  schedule:
+    - cron: '0 9 * * *'  # Runs at 9 AM UTC daily
+                          # Change to '0 17 * * *' for 9 AM PST
+  workflow_dispatch:      # Allows manual testing
+
+jobs:
+  send-daily-summary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Summary
+        run: |
+          # Get your data (add your artifact URL)
+          curl -X POST https://api.emailjs.com/send \
+            -H "Content-Type: application/json" \
+            -d '{
+              "to": "kohsuketsuruoka@gmail.com",
+              "message": "Your Daily Summary",
+              "api_key": "${{ secrets.API_KEY }}"
+            }'
