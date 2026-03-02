@@ -1,0 +1,37 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Morning standup",
+      "description": "Team sync at 9 AM",
+      "priority": "high",
+      "category": "meetings",
+      "due_date": "2026-03-02",
+      "completed": false,
+      "completed_at": null,
+      "created_at": "2026-03-02T08:00:00"
+    },
+    {
+      "id": 2,
+      "title": "Review pull requests",
+      "description": "Check open PRs and leave feedback",
+      "priority": "medium",
+      "category": "work",
+      "due_date": "2026-03-02",
+      "completed": false,
+      "completed_at": null,
+      "created_at": "2026-03-02T08:00:00"
+    },
+    {
+      "id": 3,
+      "title": "Exercise",
+      "description": "30-minute workout",
+      "priority": "medium",
+      "category": "health",
+      "due_date": "2026-03-02",
+      "completed": false,
+      "completed_at": null,
+      "created_at": "2026-03-02T08:00:00"
+    }
+  ]
+}

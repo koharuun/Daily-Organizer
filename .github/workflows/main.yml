@@ -9,13 +9,34 @@ jobs:
   send-daily-summary:
     runs-on: ubuntu-latest
     steps:
-      - name: Send Summary
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate daily summary
+        id: summary
         run: |
-          # Get your data (add your artifact URL)
-          curl -X POST https://api.emailjs.com/send \
+          SUMMARY=$(python daily_tasks.py summary)
+          echo "SUMMARY<<EOF" >> $GITHUB_ENV
+          echo "$SUMMARY" >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+          echo "$SUMMARY"
+
+      - name: Send summary email
+        run: |
+          curl -X POST https://api.emailjs.com/api/v1.0/email/send \
             -H "Content-Type: application/json" \
-            -d '{
-              "to": "kohsuketsuruoka@gmail.com",
-              "message": "Your Daily Summary",
-              "api_key": "${{ secrets.API_KEY }}"
-            }'
+            -d "{
+              \"service_id\": \"${{ secrets.EMAILJS_SERVICE_ID }}\",
+              \"template_id\": \"${{ secrets.EMAILJS_TEMPLATE_ID }}\",
+              \"user_id\": \"${{ secrets.EMAILJS_USER_ID }}\",
+              \"template_params\": {
+                \"to_email\": \"kohsuketsuruoka@gmail.com\",
+                \"message\": $(echo \"$SUMMARY\" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))'),
+                \"date\": \"$(date -u +%Y-%m-%d)\"
+              }
+            }"
